@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LastMile Rescue — Project Created by KATHIR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<div id="splash" role="button" aria-label="Enter LastMile Rescue">
+  <div class="splash-inner">
+    <div class="splash-badge">🚛</div>
+    <h1 class="rainbow-text">LASTMILE RESCUE</h1>
+    <p class="splash-sub">Spare trip space. Real rescue. Zero waste.</p>
+    <div class="splash-bar"><span id="splashFill"></span></div>
+    <p class="splash-credit">Project Created by <strong>KATHIR</strong></p>
+    <p class="splash-hint">Click anywhere to enter</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🚛</span><div><strong>LASTMILE RESCUE</strong><small>Project Created by KATHIR</small></div></div>
+  <nav class="top-actions">
+    <button id="langBtn" class="chip-btn gold">தமிழ்</button>
+    <button id="voiceBtn" class="chip-btn coral">🔊 Voice</button>
+    <button id="perfBtn" class="chip-btn emerald">⚡ Performance</button>
+    <button id="presentBtn" class="chip-btn magenta">▶ Presentation</button>
+    <button id="logoutBtn" class="chip-btn crimson hidden">Logout</button>
+  </nav>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="loginSection" class="hero reveal-up">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">DONOR ✦ NGO ✦ TRANSPORTER ✦ COMMAND HQ</p>
+        <h2 class="rainbow-text big" data-en="Every empty seat can save a life." data-ta="ஒவ்வொரு காலி இடமும் ஒரு உயிரைக் காக்கும்.">Every empty seat can save a life.</h2>
+        <p class="hero-text">Donors publish surplus goods, NGOs post urgent needs, and transporters offer spare space on trips they already drive. AI matching pairs them with the smallest detour — verified by QR handover codes.</p>
+        <div class="stat-row">
+          <div class="stat tilt gold"><strong class="counter" data-target="1284">0</strong><span>Rescues done</span></div>
+          <div class="stat tilt emerald"><strong class="counter" data-target="9640">0</strong><span>Kg delivered</span></div>
+          <div class="stat tilt coral"><strong class="counter" data-target="312">0</strong><span>Active heroes</span></div>
+          <div class="stat tilt magenta"><strong class="counter" data-target="98">0</strong><span>% on time</span></div>
+        </div>
+      </div>
+      <div class="login-card tilt spotlight">
+        <h3 data-en="Portal Login" data-ta="போர்டல் உள்நுழைவு">Portal Login</h3>
+        <label>Select your portal account
+          <select id="userSelect"></select>
+        </label>
+        <label>Enter PIN
+          <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" autocomplete="off">
+        </label>
+        <button id="loginBtn" class="primary-btn">Enter Portal →</button>
+        <p id="loginError" class="error hidden">Wrong PIN. Access denied.</p>
+        <div class="portal-pills">
+          <span class="pill gold">Donor</span><span class="pill emerald">NGO</span><span class="pill coral">Transporter</span><span class="pill magenta">Command HQ</span>
+        </div>
+      </div>
+    </div>
+    <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+  </section>
+
+  <!-- APP -->
+  <section id="appSection" class="hidden">
+    <div class="welcome-bar reveal-left">
+      <div><h2 id="welcomeTitle">Welcome</h2><p id="welcomeSub"></p></div>
+      <div class="points-badge">⭐ <strong id="pointsNow">0</strong> points</div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="dashboard" class="tab active gold">Dashboard</button>
+      <button data-tab="donations" class="tab coral">Donations</button>
+      <button data-tab="requests" class="tab emerald">NGO Requests</button>
+      <button data-tab="trips" class="tab amber">Trips</button>
+      <button data-tab="convoys" class="tab magenta">Convoys &amp; Map</button>
+      <button data-tab="rewards" class="tab pink">Rewards</button>
+      <button data-tab="impact" class="tab lime">Impact</button>
+      <button data-tab="alerts" class="tab crimson">Alerts <span id="alertCount" class="badge"></span></button>
+      <button data-tab="assistant" class="tab mint">AI Assistant</button>
+    </nav>
+
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Search donations, requests, trips, places...">
+      <select id="filterSelect">
+        <option value="all">All categories</option><option>Food</option><option>Clothes</option><option>Medicine</option><option>Books</option><option>Household</option><option>Emergency</option>
+      </select>
+      <button id="emergencyBtn" class="chip-btn crimson">🚨 Emergency Mode: OFF</button>
+    </div>
+
+    <section id="tab-dashboard" class="tab-panel reveal-up"></section>
+
+    <section id="tab-donations" class="tab-panel hidden reveal-left">
+      <form id="donationForm" class="form-card coral-border">
+        <h3>Publish a Donation</h3>
+        <input id="donTitle" required placeholder="Item title (e.g. 40 meals, cooked rice)">
+        <div class="form-grid">
+          <select id="donCategory"><option>Food</option><option>Clothes</option><option>Medicine</option><option>Books</option><option>Household</option><option>Emergency</option></select>
+          <input id="donQty" required placeholder="Quantity (e.g. 40 kg)">
+          <input id="donPlace" required placeholder="Pickup place">
+          <input id="donExpiry" type="date" aria-label="Expiry date">
+        </div>
+        <label class="file-label">Photo (optional)<input id="donPhoto" type="file" accept="image/*"></label>
+        <img id="donPhotoPreview" class="photo-preview hidden" alt="Donation photo preview">
+        <button class="primary-btn" type="submit">Publish &amp; Find AI Matches</button>
+        <div id="matchResult"></div>
+      </form>
+      <div id="donationList" class="card-grid"></div>
+    </section>
+
+    <section id="tab-requests" class="tab-panel hidden reveal-right">
+      <form id="requestForm" class="form-card emerald-border">
+        <h3>Post an NGO Request</h3>
+        <input id="reqTitle" required placeholder="Need title (e.g. Blankets for 60 families)">
+        <div class="form-grid">
+          <select id="reqCategory"><option>Food</option><option>Clothes</option><option>Medicine</option><option>Books</option><option>Household</option><option>Emergency</option></select>
+          <input id="reqQty" required placeholder="Quantity needed">
+          <input id="reqPlace" required placeholder="Delivery place">
+          <select id="reqUrgency"><option>Normal</option><option>High</option><option>Critical</option></select>
+        </div>
+        <button class="primary-btn" type="submit">Post Request</button>
+      </form>
+      <div id="requestList" class="card-grid"></div>
+    </section>
+
+    <section id="tab-trips" class="tab-panel hidden reveal-up">
+      <form id="tripForm" class="form-card amber-border">
+        <h3>Publish a Trip with Spare Space</h3>
+        <div class="form-grid">
+          <input id="tripFrom" required placeholder="From (e.g. Coimbatore)">
+          <input id="tripTo" required placeholder="To (e.g. Palladam)">
+          <input id="tripWhen" required placeholder="When (e.g. Today 4:30 PM)">
+          <input id="tripSpace" required placeholder="Spare space (e.g. 120 kg)">
+        </div>
+        <button class="primary-btn" type="submit">Publish Trip</button>
+      </form>
+      <div id="tripList" class="card-grid"></div>
+    </section>
+
+    <section id="tab-convoys" class="tab-panel hidden reveal-zoom">
+      <div class="map-card">
+        <div class="map-head">
+          <h3>🗺️ Live Rescue Map</h3>
+          <div class="map-controls">
+            <button id="zoomIn" class="chip-btn gold">＋ Zoom</button>
+            <button id="zoomOut" class="chip-btn coral">－ Zoom</button>
+            <button id="zoomReset" class="chip-btn emerald">Reset</button>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <canvas id="mapCanvas" width="960" height="520"></canvas>
+          <div id="mapPopup" class="map-popup hidden"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot gold-dot"></i>Pickup</span><span><i class="dot coral-dot"></i>Convoy</span>
+          <span><i class="dot emerald-dot"></i>Delivery</span><span><i class="dot magenta-dot"></i>NGO</span>
+          <span class="legend-note">Click a pin for details • Drag to pan</span>
+        </div>
+      </div>
+      <div id="convoyList" class="card-grid"></div>
+    </section>
+
+    <section id="tab-rewards" class="tab-panel hidden reveal-left">
+      <div class="reward-head"><h3>🏆 Rewards &amp; Badges</h3><p id="badgeLine"></p></div>
+      <div id="rewardList" class="card-grid"></div>
+      <h3 class="sub-head">Redemption History</h3>
+      <div id="redeemHistory" class="list-box"></div>
+    </section>
+
+    <section id="tab-impact" class="tab-panel hidden reveal-right">
+      <div class="chart-grid">
+        <div class="chart-card"><h3>Deliveries by Category</h3><canvas id="catChart" width="420" height="260"></canvas></div>
+        <div class="chart-card"><h3>Rescues This Week</h3><canvas id="weekChart" width="420" height="260"></canvas></div>
+      </div>
+      <div class="impact-actions">
+        <button id="csvBtn" class="primary-btn small">⬇ Download Impact CSV</button>
+        <button id="resetBtn" class="chip-btn crimson">Reset Demo Data</button>
+      </div>
+      <h3 class="sub-head">🏅 Hero Leaderboard</h3>
+      <div id="leaderboard" class="list-box"></div>
+    </section>
+
+    <section id="tab-alerts" class="tab-panel hidden reveal-up">
+      <div id="alertList" class="list-box"></div>
+    </section>
+
+    <section id="tab-assistant" class="tab-panel hidden reveal-zoom">
+      <div class="chat-card">
+        <h3>🤖 Rescue AI — Tanglish Assistant</h3>
+        <div id="chatBox" class="chat-box"></div>
+        <div class="quick-row">
+          <button class="quick chip-btn gold">Enna match irukku?</button>
+          <button class="quick chip-btn emerald">Points evlo?</button>
+          <button class="quick chip-btn coral">Convoy enga irukku?</button>
+          <button class="quick chip-btn magenta">Help</button>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Tanglish-la kelunga... (e.g. donation epdi podanum?)">
+          <button class="primary-btn small" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="slipModal" class="modal hidden">
+  <div class="slip-card">
+    <button id="slipClose" class="slip-x">✕</button>
+    <div id="slipBody"></div>
+    <button id="slipPrint" class="primary-btn small">🖨 Print Slip</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<footer>
+  <p class="rainbow-text foot-title">LASTMILE RESCUE</p>
+  <p>Project Created by <strong>KATHIR</strong> • Spare space, real rescue.</p>
+  <p class="fine">Demo data saves in this browser only. Real multi-user use, live GPS, and automatic SMS/WhatsApp sending need a backend and provider keys.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
